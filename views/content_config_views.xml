@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Seedian
+     License AGPL-3.0-or-later (https://www.gnu.org/licenses/agpl-3.0.html). -->
+<odoo>
+    <record id="content_config_view_list" model="ir.ui.view">
+        <field name="name">content.config.view.list</field>
+        <field name="model">content.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="code" />
+                <field name="channel" />
+                <field name="timezone" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="content_config_view_form" model="ir.ui.view">
+        <field name="name">content.config.view.form</field>
+        <field name="model">content.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+            name="web_ribbon"
+            title="Archived"
+            bg_color="text-bg-danger"
+            invisible="active"
+          />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field
+                name="name"
+                placeholder="e.g. Cristian on LinkedIn"
+              />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1" />
+                            <field name="code" placeholder="e.g. cristian-linkedin" />
+                            <field name="channel" />
+                        </group>
+                        <group string="Formats">
+                            <field name="format_text" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pillars" name="pillars">
+                            <field name="pillar_ids" context="{'active_test': False}">
+                                <list editable="bottom" decoration-muted="not active">
+                                    <field name="code" readonly="id" />
+                                    <field name="name" />
+                                    <field name="description" />
+                                    <field name="weekly_quota" sum="Weekly total" />
+                                    <field name="active" widget="boolean_toggle" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Angles" name="angles">
+                            <field name="angle_ids" context="{'active_test': False}">
+                                <list editable="bottom" decoration-muted="not active">
+                                    <field name="code" readonly="id" />
+                                    <field name="name" />
+                                    <field name="description" />
+                                    <field name="active" widget="boolean_toggle" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Posting Window" name="posting_window">
+                            <group>
+                                <group>
+                                    <field name="timezone" />
+                                    <field name="earliest" widget="float_time" />
+                                    <field name="latest" widget="float_time" />
+                                </group>
+                                <group string="Days">
+                                    <field name="day_mon" />
+                                    <field name="day_tue" />
+                                    <field name="day_wed" />
+                                    <field name="day_thu" />
+                                    <field name="day_fri" />
+                                    <field name="day_sat" />
+                                    <field name="day_sun" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Key Dates" name="key_dates">
+                            <field name="key_date_ids">
+                                <list editable="bottom">
+                                    <field name="date" />
+                                    <field name="name" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sources" name="sources">
+                            <group string="News">
+                                <field name="treg_news_country" />
+                                <field name="treg_news_language" />
+                                <field
+                  name="treg_news_queries"
+                  placeholder="One query per line"
+                />
+                            </group>
+                            <group string="LinkedIn Research">
+                                <field
+                  name="treg_linkedin_research_queries"
+                  placeholder="One query per line"
+                />
+                            </group>
+                            <group string="Search Console">
+                                <field
+                  name="gsc_site"
+                  placeholder="e.g. https://seedian.ai/"
+                />
+                                <field name="gsc_days" />
+                                <field name="gsc_top_queries" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="content_config_view_search" model="ir.ui.view">
+        <field name="name">content.config.view.search</field>
+        <field name="model">content.config</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="code" />
+                <filter
+          string="Archived"
+          name="inactive"
+          domain="[('active', '=', False)]"
+        />
+            </search>
+        </field>
+    </record>
+
+    <record id="content_config_action" model="ir.actions.act_window">
+        <field name="name">Configurations</field>
+        <field name="res_model">content.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a content configuration
+            </p>
+            <p>
+                A configuration tells the content agent what to publish on one
+                channel or account: pillars and their weekly quotas, angles, the
+                posting window, key dates and where to look for ideas.
+            </p>
+        </field>
+    </record>
+</odoo>

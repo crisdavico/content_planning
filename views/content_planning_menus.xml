@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Seedian
+     License AGPL-3.0-or-later (https://www.gnu.org/licenses/agpl-3.0.html). -->
+<odoo>
+    <menuitem
+    id="content_menu_root"
+    name="Content"
+    sequence="80"
+    groups="group_content_user"
+  />
+    <menuitem
+    id="content_config_menu"
+    name="Configurations"
+    parent="content_menu_root"
+    action="content_config_action"
+    sequence="1"
+    groups="group_content_user"
+  />
+</odoo>

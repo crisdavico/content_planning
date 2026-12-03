@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_content_config_user,Content config: user,model_content_config,group_content_user,1,0,0,0
+access_content_config_manager,Content config: manager,model_content_config,group_content_manager,1,1,1,1
+access_content_pillar_user,Content pillar: user,model_content_pillar,group_content_user,1,0,0,0
+access_content_pillar_manager,Content pillar: manager,model_content_pillar,group_content_manager,1,1,1,1
+access_content_angle_user,Content angle: user,model_content_angle,group_content_user,1,0,0,0
+access_content_angle_manager,Content angle: manager,model_content_angle,group_content_manager,1,1,1,1
+access_content_key_date_user,Content key date: user,model_content_key_date,group_content_user,1,0,0,0
+access_content_key_date_manager,Content key date: manager,model_content_key_date,group_content_manager,1,1,1,1
