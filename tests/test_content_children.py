@@ -87,6 +87,22 @@ class TestContentChildren(TransactionCase):
         self.pillar.write({"code": "education", "name": "Teaching"})
         self.assertEqual(self.pillar.name, "Teaching")
 
+    def test_messages_name_the_model_in_the_user_language(self):
+        with self.assertRaisesRegex(UserError, "The code of a content pillar"):
+            self.pillar.code = "renamed"
+        with self.assertRaisesRegex(ValidationError, "a content angle with the code"):
+            self.Angle.create(
+                {"config_id": self.config.id, "code": "myth_vs_reality", "name": "D"}
+            )
+        if not self.env["res.lang"]._lang_get("es_AR"):
+            self.skipTest("es_AR is not installed")
+        self.env["ir.module.module"]._load_module_terms(
+            ["content_planning"], ["es_AR"], overwrite=True
+        )
+        pillar = self.pillar.with_context(lang="es_AR")
+        with self.assertRaisesRegex(UserError, "El código de un pilar de contenido"):
+            pillar.code = "renamed"
+
     def test_archive_hides_from_config(self):
         self.pillar.action_archive()
         self.angle.action_archive()

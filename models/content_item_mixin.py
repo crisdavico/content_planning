@@ -33,6 +33,10 @@ class ContentItemMixin(models.AbstractModel):
     description = fields.Text(help="Reaches the agent's prompts.")
     active = fields.Boolean(default=True)
 
+    def _kind_label(self):
+        """Return the model's name in the user's language, for messages."""
+        return self.env["ir.model"].sudo()._get(self._name).name.lower()
+
     @api.constrains("code", "config_id")
     def _check_code_unique(self):
         for item in self:
@@ -49,7 +53,7 @@ class ContentItemMixin(models.AbstractModel):
                     self.env._(
                         "%(config)s already has a %(kind)s with the code %(code)s.",
                         config=item.config_id.name,
-                        kind=self._description.lower(),
+                        kind=self._kind_label(),
                         code=item.code,
                     )
                 )
@@ -59,7 +63,7 @@ class ContentItemMixin(models.AbstractModel):
             raise UserError(
                 self.env._(
                     "The code of a %s cannot change: the agent stores it.",
-                    self._description.lower(),
+                    self._kind_label(),
                 )
             )
         return super().write(vals)
