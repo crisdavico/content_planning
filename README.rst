@@ -76,6 +76,9 @@ with a code the agent will select it by (for example
 ``cristian-linkedin``), then fill its pillars, angles, posting window,
 key dates and sources.
 
+Set *Postiz Channel ID* to the id of the Postiz channel the agent
+schedules approved posts on. Without it, the agent cannot approve drafts.
+
 Put the content agent's Odoo user in *Content / User*, so it can read
 the configurations, and the people who edit them in *Content / Manager*.
 

@@ -112,6 +112,12 @@ class ContentConfig(models.Model):
     gsc_top_queries = fields.Integer(
         string="Search Console Top Queries", default=20, tracking=True
     )
+    postiz_integration_id = fields.Char(
+        string="Postiz Channel ID",
+        tracking=True,
+        help="Id of the Postiz channel the content agent schedules approved posts on. "
+        "Without it, the agent cannot approve drafts.",
+    )
 
     @api.constrains("code", "active")
     def _check_code_unique(self):
