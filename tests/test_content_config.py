@@ -21,7 +21,7 @@ class TestContentConfig(TransactionCase):
     def test_create_defaults(self):
         config = self.config
         self.assertEqual(config.name, "Cristian on LinkedIn")
-        self.assertEqual(config.code, "cristian-linkedin")
+        self.assertEqual(config.code, "test-content-planning")
         self.assertEqual(config.channel, "linkedin_personal")
         self.assertTrue(config.format_text, "Text posts are on by default")
         self.assertTrue(config.active, "A new configuration is active")
@@ -33,6 +33,7 @@ class TestContentConfig(TransactionCase):
         self.assertFalse(config.gsc_site)
         self.assertEqual(config.gsc_days, 7)
         self.assertEqual(config.gsc_top_queries, 20)
+        self.assertFalse(config.postiz_integration_id)
         self.assertFalse(config.pillar_ids)
         self.assertFalse(config.angle_ids)
         self.assertFalse(config.key_date_ids)
@@ -142,6 +143,7 @@ class TestContentConfig(TransactionCase):
             "gsc_site",
             "gsc_days",
             "gsc_top_queries",
+            "postiz_integration_id",
         }
         self.assertEqual(tracked, expected)
         # Tracking values are written when the cursor flushes, as in mail's

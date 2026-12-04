@@ -395,6 +395,16 @@ msgid "Posting Window"
 msgstr ""
 
 #. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_config__postiz_integration_id
+msgid "Id of the Postiz channel the content agent schedules approved posts on. Without it, the agent cannot approve drafts."
+msgstr ""
+
+#. module: content_planning
+#: model:ir.model.fields,field_description:content_planning.field_content_config__postiz_integration_id
+msgid "Postiz Channel ID"
+msgstr ""
+
+#. module: content_planning
 #: model:ir.model.fields,help:content_planning.field_content_pillar__weekly_quota
 msgid "Posts per week for this pillar."
 msgstr ""

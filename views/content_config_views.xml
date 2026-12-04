@@ -41,6 +41,7 @@
                             <field name="active" invisible="1" />
                             <field name="code" placeholder="e.g. cristian-linkedin" />
                             <field name="channel" />
+                            <field name="postiz_integration_id" />
                         </group>
                         <group string="Formats">
                             <field name="format_text" />

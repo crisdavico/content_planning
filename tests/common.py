@@ -6,7 +6,7 @@ def config_vals(**overrides):
     """Return the values of a valid configuration, with ``overrides`` applied."""
     vals = {
         "name": "Cristian on LinkedIn",
-        "code": "cristian-linkedin",
+        "code": "test-content-planning",
         "timezone": "America/Argentina/Buenos_Aires",
         "day_mon": True,
         "day_fri": True,
