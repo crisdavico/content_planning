@@ -5,3 +5,4 @@ from . import test_content_config
 from . import test_content_children
 from . import test_content_access
 from . import test_content_menus
+from . import test_content_link

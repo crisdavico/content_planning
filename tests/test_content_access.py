@@ -6,7 +6,13 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 
 from .common import config_vals
 
-MODELS = ("content.config", "content.pillar", "content.angle", "content.key_date")
+MODELS = (
+    "content.config",
+    "content.pillar",
+    "content.angle",
+    "content.key_date",
+    "content.link",
+)
 
 
 @tagged("post_install", "-at_install")
@@ -37,6 +43,14 @@ class TestContentAccess(TransactionCase):
             "content.key_date": cls.env["content.key_date"].create(
                 {"config_id": cls.config.id, "name": "Aguinaldo", "date": "2026-12-18"}
             ),
+            "content.link": cls.env["content.link"].create(
+                {
+                    "config_id": cls.config.id,
+                    "url": "https://seedian.ai/mcp",
+                    "description": "What Seedian MCP does.",
+                    "product": "Seedian MCP",
+                }
+            ),
         }
 
     def _new_vals(self, model):
@@ -57,7 +71,18 @@ class TestContentAccess(TransactionCase):
                 "name": "New",
                 "date": "2026-12-24",
             },
+            "content.link": {
+                "config_id": self.config.id,
+                "url": "https://seedian.ai/new",
+                "description": "New",
+                "product": "Seedian MCP",
+            },
         }[model]
+
+    @staticmethod
+    def _label(model):
+        """Return the field to edit in a write test: links have no name."""
+        return "description" if model == "content.link" else "name"
 
     def test_manager_implies_user(self):
         user_group = self.env.ref("content_planning.group_content_user")
@@ -79,7 +104,7 @@ class TestContentAccess(TransactionCase):
                 with self.assertRaises(AccessError):
                     self.env[model].with_user(self.user).create(self._new_vals(model))
                 with self.assertRaises(AccessError):
-                    as_user.write({"name": "Changed"})
+                    as_user.write({self._label(model): "Changed"})
                 with self.assertRaises(AccessError):
                     as_user.unlink()
 
@@ -88,8 +113,8 @@ class TestContentAccess(TransactionCase):
             with self.subTest(model=model):
                 Model = self.env[model].with_user(self.manager)
                 record = Model.create(self._new_vals(model))
-                record.write({"name": "Changed"})
-                self.assertEqual(record.name, "Changed")
+                record.write({self._label(model): "Changed"})
+                self.assertEqual(record[self._label(model)], "Changed")
                 record.unlink()
                 self.assertFalse(record.exists())
 

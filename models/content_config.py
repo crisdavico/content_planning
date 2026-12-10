@@ -119,6 +119,25 @@ class ContentConfig(models.Model):
         "Without it, the agent cannot approve drafts.",
     )
 
+    link_placement = fields.Selection(
+        selection=[
+            ("alternate", "Alternate body and comment"),
+            ("body", "Last line of the post"),
+            ("comment", "First comment"),
+        ],
+        required=True,
+        default="alternate",
+        tracking=True,
+        help="Where a post's website link goes. Alternate switches between the "
+        "last line of the post and the first comment, to compare them; set the "
+        "winner when the test ends.",
+    )
+    link_ids = fields.One2many(
+        comodel_name="content.link",
+        inverse_name="config_id",
+        string="Links",
+    )
+
     @api.constrains("code", "active")
     def _check_code_unique(self):
         for config in self.filtered("active"):

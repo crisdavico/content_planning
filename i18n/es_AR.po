@@ -22,6 +22,12 @@ msgstr "%(config)s ya tiene un %(kind)s con el código %(code)s."
 
 #. module: content_planning
 #. odoo-python
+#: code:addons/content_planning/models/content_link.py:0
+msgid "%(config)s already has an active link to %(url)s."
+msgstr "%(config)s ya tiene un link activo a %(url)s."
+
+#. module: content_planning
+#. odoo-python
 #: code:addons/content_planning/models/content_config.py:0
 msgid "%s needs at least one post format."
 msgstr "%s necesita al menos un formato de publicación."
@@ -52,9 +58,15 @@ msgstr "Se requiere una acción"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__active
 #: model:ir.model.fields,field_description:content_planning.field_content_config__active
 #: model:ir.model.fields,field_description:content_planning.field_content_item_mixin__active
+#: model:ir.model.fields,field_description:content_planning.field_content_link__active
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__active
 msgid "Active"
 msgstr "Activo"
+
+#. module: content_planning
+#: model:ir.model.fields.selection,name:content_planning.selection__content_config__link_placement__alternate
+msgid "Alternate body and comment"
+msgstr "Alternar entre el post y el primer comentario"
 
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__angle_ids
@@ -106,6 +118,7 @@ msgstr "Código"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__config_id
 #: model:ir.model.fields,field_description:content_planning.field_content_item_mixin__config_id
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__config_id
+#: model:ir.model.fields,field_description:content_planning.field_content_link__config_id
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__config_id
 msgid "Configuration"
 msgstr "Configuración"
@@ -144,6 +157,11 @@ msgid "Content Key Date"
 msgstr "Fecha clave de contenido"
 
 #. module: content_planning
+#: model:ir.model,name:content_planning.model_content_link
+msgid "Content Link"
+msgstr "Link de contenido"
+
+#. module: content_planning
 #: model:ir.model,name:content_planning.model_content_pillar
 msgid "Content Pillar"
 msgstr "Pilar de contenido"
@@ -157,6 +175,7 @@ msgstr "Crear una configuración de contenido"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__create_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_config__create_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__create_uid
+#: model:ir.model.fields,field_description:content_planning.field_content_link__create_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__create_uid
 msgid "Created by"
 msgstr "Creado por"
@@ -165,6 +184,7 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__create_date
 #: model:ir.model.fields,field_description:content_planning.field_content_config__create_date
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__create_date
+#: model:ir.model.fields,field_description:content_planning.field_content_link__create_date
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__create_date
 msgid "Created on"
 msgstr "Creado el"
@@ -182,6 +202,7 @@ msgstr "Días"
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__description
 #: model:ir.model.fields,field_description:content_planning.field_content_item_mixin__description
+#: model:ir.model.fields,field_description:content_planning.field_content_link__description
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__description
 msgid "Description"
 msgstr "Descripción"
@@ -191,6 +212,7 @@ msgstr "Descripción"
 #: model:ir.model.fields,field_description:content_planning.field_content_config__display_name
 #: model:ir.model.fields,field_description:content_planning.field_content_item_mixin__display_name
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__display_name
+#: model:ir.model.fields,field_description:content_planning.field_content_link__display_name
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
@@ -204,6 +226,11 @@ msgstr "Hora más temprana"
 #: model:ir.model.fields,help:content_planning.field_content_config__earliest
 msgid "Earliest local time a post may go out."
 msgstr "Hora local más temprana en que puede salir una publicación."
+
+#. module: content_planning
+#: model:ir.model.fields.selection,name:content_planning.selection__content_config__link_placement__comment
+msgid "First comment"
+msgstr "Primer comentario"
 
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__message_follower_ids
@@ -235,9 +262,19 @@ msgstr "Tiene un mensaje"
 #: model:ir.model.fields,field_description:content_planning.field_content_config__id
 #: model:ir.model.fields,field_description:content_planning.field_content_item_mixin__id
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__id
+#: model:ir.model.fields,field_description:content_planning.field_content_link__id
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__id
 msgid "ID"
 msgstr ""
+
+#. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_config__postiz_integration_id
+msgid ""
+"Id of the Postiz channel the content agent schedules approved posts on. "
+"Without it, the agent cannot approve drafts."
+msgstr ""
+"ID del canal de Postiz en el que el agente de contenido programa los posts "
+"aprobados. Sin él, el agente no puede aprobar borradores."
 
 #. module: content_planning
 #: model:ir.model.fields,help:content_planning.field_content_config__message_needaction
@@ -264,6 +301,7 @@ msgstr "Fechas clave"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__write_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_config__write_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__write_uid
+#: model:ir.model.fields,field_description:content_planning.field_content_link__write_uid
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
@@ -272,9 +310,15 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:content_planning.field_content_angle__write_date
 #: model:ir.model.fields,field_description:content_planning.field_content_config__write_date
 #: model:ir.model.fields,field_description:content_planning.field_content_key_date__write_date
+#: model:ir.model.fields,field_description:content_planning.field_content_link__write_date
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
+
+#. module: content_planning
+#: model:ir.model.fields.selection,name:content_planning.selection__content_config__link_placement__body
+msgid "Last line of the post"
+msgstr "Última línea del post"
 
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__latest
@@ -285,6 +329,11 @@ msgstr "Hora más tardía"
 #: model:ir.model.fields,help:content_planning.field_content_config__latest
 msgid "Latest local time a post may go out."
 msgstr "Hora local más tardía en que puede salir una publicación."
+
+#. module: content_planning
+#: model:ir.model.fields,field_description:content_planning.field_content_config__link_placement
+msgid "Link Placement"
+msgstr "Ubicación del link"
 
 #. module: content_planning
 #: model:ir.model.fields.selection,name:content_planning.selection__content_config__channel__linkedin_personal
@@ -300,6 +349,12 @@ msgstr "Investigación en LinkedIn"
 #: model:ir.model.fields,field_description:content_planning.field_content_config__treg_linkedin_research_queries
 msgid "LinkedIn Research Queries"
 msgstr "Búsquedas de investigación en LinkedIn"
+
+#. module: content_planning
+#: model:ir.model.fields,field_description:content_planning.field_content_config__link_ids
+#: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
+msgid "Links"
+msgstr ""
 
 #. module: content_planning
 #: model:res.groups,name:content_planning.group_content_manager
@@ -329,6 +384,15 @@ msgstr "Lunes"
 #: model:ir.model.fields,field_description:content_planning.field_content_pillar__name
 msgid "Name"
 msgstr "Nombre"
+
+#. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_link__product
+msgid ""
+"Name of the prospecting profile this page is about, for example Seedian MCP."
+" Ideas about that product get this link first."
+msgstr ""
+"Nombre del perfil de prospección del que trata esta página, por ejemplo "
+"Seedian MCP. Las ideas sobre ese producto reciben este link primero."
 
 #. module: content_planning
 #: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
@@ -391,6 +455,7 @@ msgstr ""
 
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__pillar_ids
+#: model:ir.model.fields,field_description:content_planning.field_content_link__pillar_ids
 #: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
 msgid "Pillars"
 msgstr "Pilares"
@@ -401,14 +466,18 @@ msgid "Posting Window"
 msgstr "Ventana de publicación"
 
 #. module: content_planning
-#: model:ir.model.fields,help:content_planning.field_content_config__postiz_integration_id
-msgid "Id of the Postiz channel the content agent schedules approved posts on. Without it, the agent cannot approve drafts."
-msgstr "ID del canal de Postiz en el que el agente de contenido programa los posts aprobados. Sin él, el agente no puede aprobar borradores."
-
-#. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__postiz_integration_id
 msgid "Postiz Channel ID"
 msgstr "ID del canal de Postiz"
+
+#. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_link__pillar_ids
+msgid ""
+"Posts of these pillars may get this link when no link matches their idea's "
+"product."
+msgstr ""
+"Los posts de estos pilares pueden llevar este link cuando ningún link "
+"coincide con el producto de su idea."
 
 #. module: content_planning
 #: model:ir.model.fields,help:content_planning.field_content_pillar__weekly_quota
@@ -416,11 +485,22 @@ msgid "Posts per week for this pillar."
 msgstr "Publicaciones por semana para este pilar."
 
 #. module: content_planning
+#: model:ir.model.fields,field_description:content_planning.field_content_link__product
+msgid "Product"
+msgstr "Producto"
+
+#. module: content_planning
 #: model:ir.model.fields,help:content_planning.field_content_angle__description
 #: model:ir.model.fields,help:content_planning.field_content_item_mixin__description
 #: model:ir.model.fields,help:content_planning.field_content_pillar__description
 msgid "Reaches the agent's prompts."
 msgstr "Llega a los prompts del agente."
+
+#. module: content_planning
+#. odoo-python
+#: code:addons/content_planning/models/content_link.py:0
+msgid "Remove the utm_ parameters from %s: the agent adds them to each post."
+msgstr "Quitá los parámetros utm_ de %s: el agente los agrega en cada post."
 
 #. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__day_sat
@@ -461,6 +541,15 @@ msgstr ""
 "Clave estable que guarda el agente. No puede cambiar después de crearse."
 
 #. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_link__url
+msgid ""
+"Starts with https:// or http://, without utm_ parameters: the agent adds "
+"them to each post."
+msgstr ""
+"Empieza con https:// o http://, sin parámetros utm_: el agente los agrega en"
+" cada post."
+
+#. module: content_planning
 #: model:ir.model.fields,field_description:content_planning.field_content_config__day_sun
 msgid "Sunday"
 msgstr "Domingo"
@@ -493,6 +582,29 @@ msgstr ""
 
 #. module: content_planning
 #. odoo-python
+#: code:addons/content_planning/models/content_link.py:0
+msgid "The link %(url)s can only use pillars of %(config)s."
+msgstr "El link %(url)s solo puede usar pilares de %(config)s."
+
+#. module: content_planning
+#. odoo-python
+#: code:addons/content_planning/models/content_link.py:0
+msgid "The link %s must start with https:// or http:// and name a site."
+msgstr ""
+"El link %s tiene que empezar con https:// o http:// e indicar un sitio."
+
+#. module: content_planning
+#. odoo-python
+#: code:addons/content_planning/models/content_link.py:0
+msgid ""
+"The link %s needs a product or at least one pillar; otherwise no post can "
+"get it."
+msgstr ""
+"El link %s necesita un producto o al menos un pilar; si no, ningún post "
+"puede llevarlo."
+
+#. module: content_planning
+#. odoo-python
 #: code:addons/content_planning/models/content_config.py:0
 msgid "The posting times of %s must be between 00:00 and 23:59."
 msgstr "Las horas de publicación de %s deben estar entre 00:00 y 23:59."
@@ -517,6 +629,11 @@ msgstr "Zona horaria"
 #: model:ir.model.fields,field_description:content_planning.field_content_config__day_tue
 msgid "Tuesday"
 msgstr "Martes"
+
+#. module: content_planning
+#: model:ir.model.fields,field_description:content_planning.field_content_link__url
+msgid "URL"
+msgstr ""
 
 #. module: content_planning
 #: model:ir.model.fields,help:content_planning.field_content_config__code
@@ -554,9 +671,34 @@ msgid "Weekly total"
 msgstr "Total semanal"
 
 #. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_link__description
+msgid ""
+"What the page is and when it fits. The agent uses it only to write the "
+"sentence around the link, never to choose it."
+msgstr ""
+"Qué es la página y cuándo conviene. El agente la usa solo para escribir la "
+"oración que acompaña al link, nunca para elegirlo."
+
+#. module: content_planning
+#: model:ir.model.fields,help:content_planning.field_content_config__link_placement
+msgid ""
+"Where a post's website link goes. Alternate switches between the last line "
+"of the post and the first comment, to compare them; set the winner when the "
+"test ends."
+msgstr ""
+"Dónde va el link a la web de un post. Alternar va cambiando entre la última "
+"línea del post y el primer comentario, para compararlos; elegí el ganador "
+"cuando termine la prueba."
+
+#. module: content_planning
 #: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
 msgid "e.g. Cristian on LinkedIn"
 msgstr "p. ej. Cristian en LinkedIn"
+
+#. module: content_planning
+#: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
+msgid "e.g. Seedian MCP"
+msgstr "p. ej. Seedian MCP"
 
 #. module: content_planning
 #: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
@@ -567,3 +709,8 @@ msgstr "p. ej. cristian-linkedin"
 #: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
 msgid "e.g. https://seedian.ai/"
 msgstr "p. ej. https://seedian.ai/"
+
+#. module: content_planning
+#: model_terms:ir.ui.view,arch_db:content_planning.content_config_view_form
+msgid "e.g. https://seedian.ai/mcp"
+msgstr "p. ej. https://seedian.ai/mcp"

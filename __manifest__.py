@@ -3,7 +3,7 @@
 
 {
     "name": "Content Planning",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Marketing",
     "summary": "Pillars, quotas, posting window and idea sources for an AI "
     "content agent",
