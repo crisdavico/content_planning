@@ -79,6 +79,7 @@ class TestContentLink(TransactionCase):
             with self.subTest(url=url), self.assertRaises(ValidationError):
                 self._link(url=url)
         self.assertTrue(self._link(url="http://seedian.ai/a?ref=li"))
+        self.assertTrue(self._link(url="HTTPS://seedian.ai/b"))
 
     def test_url_has_no_utm_parameters(self):
         for url in (
@@ -87,6 +88,8 @@ class TestContentLink(TransactionCase):
         ):
             with self.subTest(url=url), self.assertRaises(ValidationError):
                 self._link(url=url)
+        # A fragment is not sent to the site, so the agent's tags don't clash.
+        self.assertTrue(self._link(url="https://seedian.ai/mcp#utm_source=x"))
 
     def test_pillars_belong_to_the_config(self):
         with self.assertRaises(ValidationError):
@@ -106,6 +109,8 @@ class TestContentLink(TransactionCase):
         link.active = False
         self.assertTrue(self._link())
         self.assertTrue(self._link(config_id=self.other_config.id))
+        with self.assertRaises(ValidationError):
+            link.active = True
 
     def test_archive_hides_from_config(self):
         link = self._link()
