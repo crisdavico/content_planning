@@ -7,3 +7,5 @@ access_content_angle_user,Content angle: user,model_content_angle,group_content_
 access_content_angle_manager,Content angle: manager,model_content_angle,group_content_manager,1,1,1,1
 access_content_key_date_user,Content key date: user,model_content_key_date,group_content_user,1,0,0,0
 access_content_key_date_manager,Content key date: manager,model_content_key_date,group_content_manager,1,1,1,1
+access_content_link_user,Content link: user,model_content_link,group_content_user,1,0,0,0
+access_content_link_manager,Content link: manager,model_content_link,group_content_manager,1,1,1,1

@@ -144,6 +144,7 @@ class TestContentConfig(TransactionCase):
             "gsc_days",
             "gsc_top_queries",
             "postiz_integration_id",
+            "link_placement",
         }
         self.assertEqual(tracked, expected)
         # Tracking values are written when the cursor flushes, as in mail's

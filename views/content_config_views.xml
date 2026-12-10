@@ -95,6 +95,27 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="Links" name="links">
+                            <group>
+                                <field name="link_placement" />
+                            </group>
+                            <field name="link_ids" context="{'active_test': False}">
+                                <list editable="bottom" decoration-muted="not active">
+                                    <field
+                    name="url"
+                    placeholder="e.g. https://seedian.ai/mcp"
+                  />
+                                    <field name="description" />
+                                    <field name="product" placeholder="e.g. Seedian MCP" />
+                                    <field
+                    name="pillar_ids"
+                    widget="many2many_tags"
+                    domain="[('config_id', '=', parent.id)]"
+                  />
+                                    <field name="active" widget="boolean_toggle" />
+                                </list>
+                            </field>
+                        </page>
                         <page string="Sources" name="sources">
                             <group string="News">
                                 <field name="treg_news_country" />

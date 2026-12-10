@@ -12,6 +12,11 @@ the start of each run, so an edit applies on its next run.
   - the **posting window**: time zone, weekdays, and the earliest and latest local time
     a post may go out;
   - **key dates** worth planning around, such as paydays or sales events;
+  - the **links**: pages of the website a post may link to, each with its URL (without
+    `utm_` parameters, which the agent adds), a description of the page, and the
+    product (a prospecting profile name) and pillars it fits. The **link placement**
+    says where a post's link goes: the last line of the post, the first comment, or
+    alternating between both to compare them;
   - the **idea sources**: news queries with their country and language, LinkedIn
     research queries (research only, never run with the publishing account), and the
     Search Console site with how many days and top queries to read. Queries are plain
@@ -20,10 +25,15 @@ the start of each run, so an edit applies on its next run.
   creation and stay unique in their configuration, archived ones included. Labels and
   descriptions are safe to edit. Archive a pillar or angle to retire it without losing
   its history: the agent only reads active ones.
-- Changes to the posting window, the sources and the pillars' weekly quotas are logged
-  in the configuration's chatter.
+- The agent's own code decides whether a post gets a link and which one: first a link
+  for the idea's product, then one for the post's pillar, at most one post in four.
+  Archive a link to retire it.
+- Changes to the posting window, the sources, the link placement and the pillars'
+  weekly quotas are logged in the configuration's chatter.
 - The configuration is checked when saved: at least one format and one weekday, the
   earliest time before the latest (both between 00:00 and 23:59), no negative quota, and
-  at least 1 Search Console day and top query.
+  at least 1 Search Console day and top query. A link needs an http or https URL without
+  `utm_` parameters, unique among the configuration's active links, a product or at
+  least one pillar, and only pillars of its own configuration.
 - Two groups under the **Content** category: **User** reads the configurations and
   **Manager** creates, edits and deletes them.

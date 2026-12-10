@@ -6,3 +6,4 @@ from . import content_item_mixin
 from . import content_pillar
 from . import content_angle
 from . import content_key_date
+from . import content_link
