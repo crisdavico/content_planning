@@ -75,11 +75,23 @@ class TestContentLink(TransactionCase):
             self.Link.create({"config_id": self.config.id, "description": "x"})
 
     def test_url_must_be_http_or_https(self):
-        for url in ("seedian.ai/mcp", "ftp://seedian.ai", "https://", "javascript:x"):
+        for url in (
+            "seedian.ai/mcp",
+            "ftp://seedian.ai",
+            "https://",
+            "javascript:x",
+            "https://[::1/mcp",  # urlsplit raises ValueError on it
+        ):
             with self.subTest(url=url), self.assertRaises(ValidationError):
                 self._link(url=url)
         self.assertTrue(self._link(url="http://seedian.ai/a?ref=li"))
         self.assertTrue(self._link(url="HTTPS://seedian.ai/b"))
+
+    def test_url_is_cleaned_on_save(self):
+        link = self._link(url="  HTTPS://Seedian.AI/Agentes?Ref=LI  ")
+        self.assertEqual(link.url, "https://seedian.ai/Agentes?Ref=LI")
+        link.url = "HTTP://Seedian.ai/otra "
+        self.assertEqual(link.url, "http://seedian.ai/otra")
 
     def test_url_has_no_utm_parameters(self):
         for url in (
@@ -111,6 +123,13 @@ class TestContentLink(TransactionCase):
         self.assertTrue(self._link(config_id=self.other_config.id))
         with self.assertRaises(ValidationError):
             link.active = True
+
+    def test_url_unique_ignores_case_and_trailing_slash(self):
+        self._link(url="https://seedian.ai/mcp")
+        for url in ("HTTPS://SEEDIAN.AI/mcp", "https://seedian.ai/mcp/"):
+            with self.subTest(url=url), self.assertRaises(ValidationError):
+                self._link(url=url)
+        self.assertTrue(self._link(url="https://seedian.ai/MCP"))
 
     def test_archive_hides_from_config(self):
         link = self._link()

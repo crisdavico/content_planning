@@ -107,6 +107,10 @@
                   />
                                     <field name="description" />
                                     <field name="product" placeholder="e.g. Seedian MCP" />
+                                    <!-- The model's domain uses config_id, which an inline
+                                         line of an unsaved configuration does not have
+                                         yet; parent.id filters the picker here.
+                                         _check_pillars enforces the rule on save. -->
                                     <field
                     name="pillar_ids"
                     widget="many2many_tags"

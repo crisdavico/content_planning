@@ -26,14 +26,17 @@ the start of each run, so an edit applies on its next run.
   descriptions are safe to edit. Archive a pillar or angle to retire it without losing
   its history: the agent only reads active ones.
 - The agent's own code decides whether a post gets a link and which one: first a link
-  for the idea's product, then one for the post's pillar, at most one post in four.
-  Archive a link to retire it.
+  for the idea's product, then one for the post's pillar, at most one post in four. That
+  limit is fixed in the agent's code; this module does not set it. Archive a link to
+  retire it.
 - Changes to the posting window, the sources, the link placement and the pillars'
   weekly quotas are logged in the configuration's chatter.
 - The configuration is checked when saved: at least one format and one weekday, the
   earliest time before the latest (both between 00:00 and 23:59), no negative quota, and
   at least 1 Search Console day and top query. A link needs an http or https URL without
-  `utm_` parameters, unique among the configuration's active links, a product or at
-  least one pillar, and only pillars of its own configuration.
+  `utm_` parameters, unique among the configuration's active links (ignoring the case
+  of the scheme and host and a trailing slash), a product or at least one pillar, and
+  only pillars of its own configuration. Spaces around the URL are removed and its
+  scheme and host are saved in lowercase.
 - Two groups under the **Content** category: **User** reads the configurations and
   **Manager** creates, edits and deletes them.

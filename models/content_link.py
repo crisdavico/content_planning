@@ -1,10 +1,40 @@
 # Copyright 2026 Seedian
 # License AGPL-3.0-or-later (https://www.gnu.org/licenses/agpl-3.0.html).
 
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+
+
+def _split(url):
+    """Return ``url`` split into its parts, or None when it cannot be parsed."""
+    try:
+        return urlsplit(url or "")
+    except ValueError:  # e.g. an unclosed IPv6 bracket in the host
+        return None
+
+
+def clean_url(url):
+    """Return ``url`` without surrounding spaces, with a lowercase scheme and host.
+
+    The path, query and fragment keep their case: a site may tell them apart.
+    """
+    url = (url or "").strip()
+    parts = _split(url)
+    if not parts or not parts.netloc:
+        return url
+    return urlunsplit(
+        parts._replace(scheme=parts.scheme.lower(), netloc=parts.netloc.lower())
+    )
+
+
+def same_page_key(url):
+    """Return the key two links share when they point to the same page.
+
+    It ignores the case of the scheme and host and a trailing slash.
+    """
+    return clean_url(url).rstrip("/")
 
 
 class ContentLink(models.Model):
@@ -52,11 +82,23 @@ class ContentLink(models.Model):
     )
     active = fields.Boolean(default=True)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if "url" in vals:
+                vals["url"] = clean_url(vals["url"])
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "url" in vals:
+            vals = dict(vals, url=clean_url(vals["url"]))
+        return super().write(vals)
+
     @api.constrains("url")
     def _check_url(self):
         for link in self:
-            parts = urlsplit(link.url or "")
-            if parts.scheme not in ("http", "https") or not parts.netloc:
+            parts = _split(link.url)
+            if not parts or parts.scheme not in ("http", "https") or not parts.netloc:
                 raise ValidationError(
                     self.env._(
                         "The link %s must start with https:// or http:// and name "
@@ -101,16 +143,15 @@ class ContentLink(models.Model):
     @api.constrains("url", "config_id", "active")
     def _check_url_unique(self):
         for link in self.filtered("active"):
-            clash = self.search_count(
+            others = self.search(
                 [
                     ("id", "!=", link.id),
                     ("config_id", "=", link.config_id.id),
-                    ("url", "=", link.url),
                     ("active", "=", True),
-                ],
-                limit=1,
+                ]
             )
-            if clash:
+            key = same_page_key(link.url)
+            if any(same_page_key(other.url) == key for other in others):
                 raise ValidationError(
                     self.env._(
                         "%(config)s already has an active link to %(url)s.",
