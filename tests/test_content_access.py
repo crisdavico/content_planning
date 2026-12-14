@@ -123,6 +123,26 @@ class TestContentAccess(TransactionCase):
         pillar.weekly_quota = 4
         self.assertEqual(pillar.weekly_quota, 4)
 
+    def test_user_reads_prospecting_profiles_only(self):
+        product = self.env["product.template"].create({"name": "Seedian MCP"})
+        profile = self.env["prospecting.profile"].create(
+            {"name": "Seedian MCP", "product_id": product.id}
+        )
+        Profile = self.env["prospecting.profile"].with_user(self.user)
+        rows = Profile.search_read(
+            [("id", "=", profile.id)],
+            ["name", "product_id", "description", "icp", "buying_signals"],
+        )
+        self.assertEqual(rows[0]["product_id"], (product.id, "Seedian MCP"))
+        with self.assertRaises(AccessError):
+            Profile.create({"name": "New", "product_id": product.id})
+        with self.assertRaises(AccessError):
+            profile.with_user(self.user).write({"name": "Changed"})
+        with self.assertRaises(AccessError):
+            profile.with_user(self.user).unlink()
+        with self.assertRaises(AccessError):
+            profile.with_user(self.internal).read(["name"])
+
     def test_internal_user_has_no_access(self):
         for model, record in self.records.items():
             with self.subTest(model=model), self.assertRaises(AccessError):

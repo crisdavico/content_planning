@@ -3,13 +3,13 @@
 
 {
     "name": "Content Planning",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Marketing",
     "summary": "Pillars, quotas, posting window and idea sources for an AI "
     "content agent",
     "author": "Seedian",
     "website": "https://seedian.ai",
-    "depends": ["base", "mail"],
+    "depends": ["base", "mail", "crm_prospecting"],
     "data": [
         "security/content_planning_security.xml",
         "security/ir.model.access.csv",

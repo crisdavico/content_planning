@@ -73,6 +73,8 @@ applies on its next run.
   URL are removed and its scheme and host are saved in lowercase.
 - Two groups under the **Content** category: **User** reads the
   configurations and **Manager** creates, edits and deletes them.
+  **User** also reads the prospecting profiles of ``crm_prospecting``,
+  so the agent can match ideas and links to a product.
 
 **Table of contents**
 
@@ -101,7 +103,8 @@ page. Leave *Link Placement* on *Alternate* while comparing the last
 line of the post with the first comment, then set the winner.
 
 Put the content agent's Odoo user in *Content / User*, so it can read
-the configurations, and the people who edit them in *Content / Manager*.
+the configurations and the prospecting profiles, and the people who edit
+them in *Content / Manager*.
 
 Credits
 =======

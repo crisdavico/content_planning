@@ -39,4 +39,5 @@ the start of each run, so an edit applies on its next run.
   only pillars of its own configuration. Spaces around the URL are removed and its
   scheme and host are saved in lowercase.
 - Two groups under the **Content** category: **User** reads the configurations and
-  **Manager** creates, edits and deletes them.
+  **Manager** creates, edits and deletes them. **User** also reads the prospecting
+  profiles of `crm_prospecting`, so the agent can match ideas and links to a product.
