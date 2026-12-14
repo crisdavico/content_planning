@@ -14,4 +14,5 @@ and a description of the page. Leave _Link Placement_ on _Alternate_ while compa
 the last line of the post with the first comment, then set the winner.
 
 Put the content agent's Odoo user in _Content / User_, so it can read the
-configurations, and the people who edit them in _Content / Manager_.
+configurations and the prospecting profiles, and the people who edit them in
+_Content / Manager_.
